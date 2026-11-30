@@ -2,7 +2,20 @@
 
 *Equality in the Alexandrov–Fenchel inequality with full-dimensional reference bodies*
 
-本仓库收录论文及配套 Lean 4 形式化。论文给出任意维数 $`n\ge 2`$ 下、所有参照体都有非空内部且混合体积为正时的 Alexandrov–Fenchel（AF）取等判据。这是 Schneider 综述中归于 A. Loritz 的猜想 A 在上述条件下的结论。
+## 项目说明
+
+本项目研究 Alexandrov–Fenchel（AF）不等式何时取等。给定参照体后，论文用支撑函数来刻画取等的几何条件。只要在单位球对应的混合面积测度支撑上找到一个缩放系数和一个平移向量，这组参数就同时适用于所有凸测试体对应的测度支撑。
+
+主定理适用于任意维数 $`n\ge 2`$、所有参照体均有非空内部且混合体积为正的情形。这对应 Schneider 综述中归于 A. Loritz 的猜想 A 的正混合体积情形。配套 Lean 4 工程形式化了主定理、指定比例推论，以及零混合体积时的球与单点反例。
+
+## 论文与源码
+
+| 资料 | 内容 |
+| --- | --- |
+| [论文 PDF](equality%20in%20the%20alexandrov%E2%80%93fenchel%20inequality%20with%20full-dimensional%20reference%20bodies.pdf) · [LaTeX 源稿](Loritz-A.tex) | 数学证明，以及论文各步骤与 Lean 声明的对照。 |
+| [Lean 工程目录](AFLean/) · [全部证明模块](AFLean/AFEquality/) | 192 个原始 `.lean` 文件随仓库展开，可直接在 GitHub 打开。 |
+| [主定理源码](AFLean/AFEquality/AllFiniteAreas.lean#L83) · [论文命题检查](AFLean/checks/ManuscriptTarget.lean) | 从主定理、所有测试体版本和指定比例推论开始阅读。 |
+| [原始 Lean 压缩包](AF_Lean_Verification.zip) | 保留的原始 ZIP，可整包下载。 |
 
 ## 主要结果
 
@@ -20,9 +33,9 @@
 
 ## 证明做了什么
 
-论文用具有共同简单法扇的多面体逼近给定凸体。在该模型上建立与面数无关的误差估计，把参照体逐个替换为同一个内接单纯形，用单纯形的面法向插值构造平移，再通过 Hausdorff 收敛与混合面积测度的弱收敛得到对所有测试体通用的平移。
-
-Lean 工程用坐标 Lebesgue 体积的有限差分定义混合体积，并通过维数归纳构造实际混合面积测度。论文附录逐项对应纸笔证明和 Lean 声明。
+1. **建立几何模型。** Lean 从坐标 Lebesgue 体积的有限差分定义混合体积，再由多面体的面公式和维数归纳构造混合面积测度。[混合体积定义](AFLean/AFEquality/Geometry.lean#L53) · [混合面积测度的构造](AFLean/AFEquality/AllFiniteAreas.lean#L76)
+2. **在多面体上控制误差。** 用具有共同简单法扇的多面体同时逼近输入凸体。建立与面数无关的误差界，将参照体逐个替换为同一个内接单纯形，并用其面法向插值构造平移。[共同法扇逼近](AFLean/AFEquality/TupleFanApproximation.lean#L68) · [参照体替换估计](AFLean/AFEquality/AllFacetSteps.lean#L71)
+3. **把估计传到极限。** 利用 Hausdorff 收敛和混合面积测度的弱收敛，得到对所有测试体通用的支撑函数恒等式。[所有测度支撑上的共同平移](AFLean/AFEquality/TerminalAxisPassage.lean#L27)
 
 | 结果 | Lean 入口 |
 | --- | --- |
@@ -31,10 +44,9 @@ Lean 工程用坐标 Lebesgue 体积的有限差分定义混合体积，并通�
 | 所有测试体版本、缩放系数唯一性和指定比例推论 | [`ManuscriptTarget.lean`](AFLean/checks/ManuscriptTarget.lean) |
 | 指定比例结论及零混合体积反例 | [`proportional_areas_common_translation`](AFLean/AFEquality/ProportionalAreas.lean#L12)、[`ball_point_zero_branch`](AFLean/AFEquality/EuclideanLoritz.lean#L39) |
 
-## 论文与复核
+## 本地复核
 
-- [论文 PDF](equality%20in%20the%20alexandrov%E2%80%93fenchel%20inequality%20with%20full-dimensional%20reference%20bodies.pdf)和 [LaTeX 源稿](Loritz-A.tex)。
-- [Lean 工程说明](AFLean/README.md)、[原始 Lean 压缩包](AF_Lean_Verification.zip)和[随包验证记录](AFLean/verification.txt)。
+克隆仓库或通过 GitHub 的 **Code → Download ZIP** 下载整个仓库，即可从已展开的 `AFLean/` 目录运行检查。完整命令与原始输出见 [Lean 工程说明](AFLean/README.md) 和[随包验证记录](AFLean/verification.txt)。
 
 工程锁定 Lean 4.19.0 和 mathlib v4.19.0。安装 elan 后，在支持 `sh` 的终端运行以下命令。
 
