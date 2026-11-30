@@ -16,6 +16,7 @@
 | [Lean 工程目录](AFLean/) · [全部证明模块](AFLean/AFEquality/) | 192 个原始 `.lean` 文件随仓库展开，可直接在 GitHub 打开。 |
 | [主定理源码](AFLean/AFEquality/AllFiniteAreas.lean#L83) · [论文命题检查](AFLean/checks/ManuscriptTarget.lean) | 从主定理、所有测试体版本和指定比例推论开始阅读。 |
 | [原始 Lean 压缩包](AF_Lean_Verification.zip) | 保留的原始 ZIP，可整包下载。 |
+| [如何运行 Lean](docs/lean-run.md) · [逐文件定理索引](docs/lean-files.md) | 安装、构建和验证步骤，以及每个 Lean 文件的作用与声明链接。 |
 
 ## 主要结果
 
@@ -45,6 +46,8 @@
 | 指定比例结论及零混合体积反例 | [`proportional_areas_common_translation`](AFLean/AFEquality/ProportionalAreas.lean#L12)、[`ball_point_zero_branch`](AFLean/AFEquality/EuclideanLoritz.lean#L39) |
 
 ## 本地复核
+
+安装步骤、Windows 与 macOS/Linux 命令、如何检查单个文件和阅读证明见 [Lean 运行指南](docs/lean-run.md)。每个文件所包含的定理、定义和验证见 [Lean 源文件与定理索引](docs/lean-files.md)。
 
 克隆仓库或通过 GitHub 的 **Code → Download ZIP** 下载整个仓库，即可从已展开的 `AFLean/` 目录运行检查。完整命令与原始输出见 [Lean 工程说明](AFLean/README.md) 和[随包验证记录](AFLean/verification.txt)。
 
