@@ -47,3 +47,5 @@ lake env lean -DwarningAsError=true checks/ManuscriptTarget.lean
 ```
 
 随包记录显示，完整构建、主定理类型检查、论文对应检查与内核重放均通过。主定理和论文对应声明的传递公理依赖仅为 `propext`、`Classical.choice` 和 `Quot.sound`。更多检查命令见 Lean 工程说明。
+
+上传时复核了 `ClosedEuclideanTarget.lean` 和 `ManuscriptTarget.lean`，两项均通过。此次复核复用了已有构建产物，对应的 192 个 Lean 源文件与仓库版本逐文件一致。另运行 `ReplayClosed.lean`，由 Lean 内核重新检查了 160 个项目模块中的 1,287 条定理声明。
