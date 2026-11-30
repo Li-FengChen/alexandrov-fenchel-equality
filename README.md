@@ -2,6 +2,8 @@
 
 *Equality in the Alexandrov–Fenchel inequality with full-dimensional reference bodies*
 
+**中文** · [English](README.en.md)
+
 ## 项目说明
 
 ### 中文简介
@@ -69,7 +71,7 @@ Schneider 的综述将用混合面积测度刻画取等的猜想归于 A. Loritz
 
 安装步骤、Windows 与 macOS/Linux 命令、如何检查单个文件和阅读证明见 [Lean 运行指南](docs/lean-run.md)。每个文件所包含的定理、定义和验证见 [Lean 源文件与定理索引](docs/lean-files.md)。
 
-克隆仓库或通过 GitHub 的 **Code → Download ZIP** 下载整个仓库，即可从已展开的 `AFLean/` 目录运行检查。完整命令与原始输出见 [Lean 工程说明](AFLean/README.md) 和[随包验证记录](AFLean/verification.txt)。
+克隆仓库或通过 GitHub 的 **Code → Download ZIP** 下载整个仓库，即可从已展开的 `AFLean/` 目录运行检查。完整命令与原始输出见 [原始 Lean 工程说明（中文）](AFLean/README.md)、[英文译本](docs/lean-project-notes.en.md)和[随包验证记录](AFLean/verification.txt)。
 
 工程锁定 Lean 4.19.0 和 mathlib v4.19.0。安装 elan 后，在支持 `sh` 的终端运行以下命令。
 
