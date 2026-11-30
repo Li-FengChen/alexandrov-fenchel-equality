@@ -1,0 +1,523 @@
+% !TeX program = xelatex
+\documentclass[11pt,reqno]{amsart}
+\usepackage{fontspec}
+\usepackage{amsmath,unicode-math,booktabs,array,longtable}
+\setmainfont{Latin Modern Roman}[SmallCapsFont={Latin Modern Roman Caps}]
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\setmathfont{Latin Modern Math}
+\usepackage[letterpaper,textwidth=6.0in,textheight=8.75in,centering]{geometry}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\usepackage{url}
+\hypersetup{pdftitle={Equality in the Alexandrov--Fenchel inequality with full-dimensional reference bodies},pdfsubject={The positive mixed-volume case of Loritz's conjecture}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\K}{\mathcal K}
+\newcommand{\D}{\mathcal D}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\F}{\mathcal F}
+\newcommand{\sph}{\mathbb S^{n-1}}
+\newcommand{\lin}{\ell}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\inter}{\operatorname{int}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\decl}[1]{\nolinkurl{#1}}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\title[Equality in the Alexandrov--Fenchel inequality]{Equality in the Alexandrov--Fenchel inequality\\ with full-dimensional reference bodies}
+\date{November 26, 2026}
+\subjclass[2020]{52A39, 52A40}
+\keywords{Alexandrov--Fenchel inequality, mixed volume, mixed area measure, normal fan, equality conditions}
+\begin{document}
+\begin{abstract}
+Fix compact convex sets $C_1,\ldots,C_{n-2}$ with nonempty interior in $\mathbb R^n$, and suppose $V(K,L,C_1,\ldots,C_{n-2})>0$. We prove that equality in the Alexandrov--Fenchel inequality holds if and only if the support functions of $K$ and a positive homothet of $L$ agree on the support of the mixed area measure of the Euclidean unit ball and the reference bodies. The same dilation and translation work for every convex test body in place of the ball. For proportional mixed area measures we also obtain a translation for the prescribed multiplier, including when the mixed volume vanishes. The proof approximates the bodies on common simple normal fans. An estimate independent of the number of facets permits successive replacement of the reference bodies by one inscribed simplex, where the translation is determined by interpolation. The equality theorem and the prescribed-multiplier corollary are formalized in Lean.
+\end{abstract}
+\maketitle
+\section{The equality condition}\label{s:intro}
+Let $\K^n$ be the family of nonempty compact convex subsets of $\R^n$,
+including those of dimension less than $n$. Denote by $B$ the Euclidean
+unit ball and by $h_X$ the support function of $X$. Write
+$\lin_v(u)=\ip{v}{u}$. Fix $n\ge2$ and a tuple
+$\cc=(C_1,\ldots,C_{n-2})$. It is the empty tuple when $n=2$. Set
+\[
+ Q(X,Y)=V_n(X,Y,C_1,\ldots,C_{n-2}),\qquad
+ S_{Z,\cc}=S(Z,C_1,\ldots,C_{n-2},\cdot).
+\]
+Here $V_n$ denotes mixed volume, normalized by $V_n(X[n])=\vol_n(X)$,
+and $X[j]$ denotes $j$ consecutive copies of $X$.
+The support of a measure is its closed topological support on $\sph$.
+
+\begin{theorem}\label{t:main}
+Suppose $\inter C_i\ne\varnothing$ for every $i$. Let $K,L\in\K^n$ and assume $Q(K,L)>0$. The following conditions are equivalent.
+\begin{enumerate}
+\item\label{i:eq} $Q(K,L)^2=Q(K,K)Q(L,L)$.
+\item\label{i:all} There exist $a>0$ and $v\in\R^n$ such that, for every $Z\in\K^n$,
+\[
+ h_K(u)-a h_L(u)=\lin_v(u)\qquad(u\in\supp S_{Z,\cc}).
+\]
+\item\label{i:ball} There exist $a>0$ and $v\in\R^n$ such that the same identity holds for every $u\in\supp S_{B,\cc}$.
+\end{enumerate}
+Under equality, the multiplier in \textup{(\ref{i:all})} and \textup{(\ref{i:ball})} is $a=Q(K,L)/Q(L,L)$.
+\end{theorem}
+
+Theorem~\ref{t:main} concerns the positive mixed-volume case of Conjecture~A in Schneider's survey \cite[p.~428]{SchSurvey}. Schneider attributes the formulation in terms of equality of mixed area measures to A. Loritz \cite[\S3, Conjecture~3.2]{Sch85}. In the 1985 formulation the necessity assertion assumes that both self-mixed volumes are positive. Under equality their product is $Q(K,L)^2$, so this is equivalent to the positivity used here. The wording of Conjecture~A on p.~428 of the survey requires $\dim K>0$ and allows $L$ to be a point. If $K=B$, $L=\{0\}$ and every $C_i=B$, both sides of the Alexandrov--Fenchel inequality vanish. The measure in \textup{(\ref{i:ball})} is the surface area measure of the unit ball. Its support is the whole sphere, and no linear function takes the value $1$ at both $u$ and $-u$.
+
+For polytopal reference bodies, Shenfeld and van Handel give a classification that also treats dimensional degeneracies \cite{SVH23}. Their work on the Bochner method supplies a finite-dimensional description in terms of support numbers and mixed volumes of facets \cite[\S5]{SVH19}. Hug and Reichert obtained equality criteria for classes including polyoids and smooth bodies \cite{HR}. In the related monotonicity problem, van Handel and Wang characterize the support of mixed area measures in dimension three and prove one inclusion in Schneider's conjectural description in all dimensions \cite{vHW}. Theorem~\ref{t:main} uses the support itself and allows arbitrary boundary regularity of the full-dimensional reference bodies.
+
+The difficulty in passing from polytopes to arbitrary bodies is that exact equality can be lost at every stage of a Hausdorff approximation. Proposition~\ref{p:iteration} bounds the integral of the absolute error after a single translation, uniformly in the number of facets. The bound tends to zero at equality. The fixed simplex then gives a bound on the translating vectors, so a single subsequential limit works for every test body. Corollary~\ref{c:measure} applies the theorem to proportional mixed area measures with the multiplier given in advance.
+
+\section{Mixed volumes on differences of support functions}\label{s:forms}
+The support function on $\R^n$ is $h_X(w)=\max_{x\in X}\ip{x}{w}$. We identify it with its restriction to $\sph$ by positive homogeneity. Let
+$\D_n=\{h_X-h_Y:X,Y\in\K^n\}$. Minkowski addition and nonnegative scaling of bodies give a real vector space of such differences. Symmetry and multilinearity extend mixed volume to each slot of this space. We write $X$ in a slot occupied by $h_X$. A linear function is the support function of a point and pairs to zero in every mixed-volume slot, by translation invariance.
+
+\subsection{Classical formulas}
+We specify the geometric inputs used below. The ordinary Alexandrov--Fenchel inequality gives $q(A,B')^2\ge q(A,A)q(B',B')$ for bodies $A,B'$ and any fixed tuple of remaining arguments. For such a tuple $\mathcal G$ of length $d-2$ in dimension $d$, write $q=V_d(\cdot,\cdot,\mathcal G)$. The mixed area measure is positive and finite and satisfies
+\begin{equation}\label{e:area}
+ q(z,U)=\frac1d\int_{\mathbb S^{d-1}}z\dd S_{U,\mathcal G}
+ \qquad(z\in\D_d).
+\end{equation}
+In particular $\int\lin_v\dd S_{U,\mathcal G}=0$. Inclusion of bodies gives monotonicity in every slot, by \eqref{e:area} and symmetry. Translating one body to contain the origin in \eqref{e:area} gives nonnegativity for genuine bodies.
+
+If $P_1,\ldots,P_{d-1}$ are polytopes, let $F(P,u)=\{x\in P:\ip{x}{u}=h_P(u)\}$. Denote by $F_iP$ its orthogonal projection onto $u_i^\perp$, expressed in any orthonormal coordinates there. The mixed area measure is atomic, with mass $V_{d-1}(F_iP_1,\ldots,F_iP_{d-1})$ at $u_i$. It follows that
+\begin{equation}\label{e:facet}
+ V_d(X,P_1,\ldots,P_{d-1})
+ =\frac1d\sum_i h_X(u_i)V_{d-1}(F_iP_1,\ldots,F_iP_{d-1}).
+\end{equation}
+Here $X$ is arbitrary and the finite list of distinct unit vectors must contain every $u$ for which $F(P_1+\cdots+P_{d-1},u)$ has dimension $d-1$. This convention also applies when the sum is flat. Extra directions have zero weight. In dimension two a finite convex hull can have positive mass only in a direction exposing a segment. For a polygon with interior these are its outward edge normals. We also use the support inclusion
+\begin{equation}\label{e:supportdom}
+ \supp S_{Z,\mathcal G}\subseteq\supp S_{B_d,\mathcal G}
+ \qquad(Z\in\K^d),
+\end{equation}
+where $B_d$ is the Euclidean unit ball in dimension $d$. These facts are recorded in \cite[Theorem~1.1, formula~(2.1), Lemmas~2.4, 3.4 and Remark~3.5]{SVH23}. Only the implication from \textup{(\ref{i:ball})} to \textup{(\ref{i:eq})} uses \eqref{e:supportdom}.
+
+We recall the continuity needed in the proof. The volume of a Minkowski linear combination is a homogeneous polynomial in the coefficients. Taking its finite difference once in each of $d$ labeled arguments, at $0$ with increment $1$, gives $d!V_d$. Indeed, only monomials containing all $d$ variables survive and their total degree is $d$. Hausdorff continuity of volume on compact convex sets and continuity of Minkowski addition therefore give joint continuity of mixed volumes \cite[Ch.~5]{SchBook}. The representing measures in \eqref{e:area} converge weakly when their bodies converge in the Hausdorff metric. To see this, first test against differences of support functions. The integrals converge by joint continuity, and the total masses converge by testing against $h_{B_d}=1$. The space $\D_d$ contains the constants, separates points by linear functions, and is a vector lattice. For example, $h_{\conv(X\cup Y)}=\max(h_X,h_Y)$ and hence the positive part of $h_X-h_Y$ is again a difference of support functions. Lattice Stone--Weierstrass gives uniform density in the continuous functions on the sphere. Uniform approximation and bounded total masses give the asserted weak convergence and also the uniqueness in \eqref{e:area}.
+
+\subsection{A seminorm from the Alexandrov--Fenchel form}
+\begin{lemma}\label{l:schwarz}
+For any body $U$ with $q(U,U)>0$, the form $q$ is negative semidefinite on $q(\,\cdot\,,U)=0$ in $\D_d$. Define
+\[
+ N_{q,U}(x)^2=\frac{2q(x,U)^2}{q(U,U)}-q(x,x),
+\]
+taking the nonnegative square root. Then for $x,y\in\D_d$,
+\begin{equation}\label{e:schwarz}
+ |q(x,y)|\le N_{q,U}(x)N_{q,U}(y).
+\end{equation}
+For a second body $W$ with $q(W,W)>0$,
+\begin{equation}\label{e:axis}
+ N_{q,W}(x)^2\le
+ \left(1+\frac{2N_{q,U}(W)^2}{q(W,W)}\right)N_{q,U}(x)^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take $z=h_X-h_Y$ with $q(z,U)=0$ and put $H=U+X+Y$,
+$\alpha=q(U,H)>0$, $\beta=q(z,H)$ and $w=\alpha z-\beta h_U$.
+Nonnegativity on bodies gives $q(H,H)>0$. Let $s=|\alpha|+|\beta|$.
+The function $s h_H+w$ is the support function of
+$(s-\beta)U+(s+\alpha)X+(s-\alpha)Y$. Apply ordinary Alexandrov--Fenchel to this body and $H$. Since $q(w,H)=0$, expansion gives
+$q(w,w)q(H,H)\le0$. But $q(w,w)=\alpha^2q(z,z)+\beta^2q(U,U)$, so $q(z,z)\le0$.
+
+Write $x=t h_U+x_0$, where $t=q(x,U)/q(U,U)$ and $q(x_0,U)=0$. Then $N_{q,U}(x)^2=t^2q(U,U)-q(x_0,x_0)$. The nonnegative form $-q$ on the orthogonal subspace satisfies Cauchy--Schwarz, also when it has a kernel. Applying this inequality to the orthogonal components and ordinary two-dimensional Cauchy--Schwarz to the resulting two terms proves \eqref{e:schwarz}. Finally $-q(x,x)\le N_{q,U}(x)^2$. Substituting \eqref{e:schwarz} into the definition of $N_{q,W}$ gives \eqref{e:axis}.
+\end{proof}
+
+\begin{lemma}\label{l:radical}
+Under \textup{(\ref{i:eq})} and $Q(K,L)>0$ there is $a>0$ such that $f=h_K-a h_L$ satisfies $Q(f,z)=0$ for every $z\in\D_n$.
+\end{lemma}
+\begin{proof}
+Equality and nonnegativity give $Q(L,L)>0$. Set $a=Q(K,L)/Q(L,L)$. Direct expansion gives $Q(f,L)=Q(f,f)=0$. Thus $N_{Q,L}(f)=0$ and \eqref{e:schwarz} proves the claim.
+\end{proof}
+
+\subsection{Absolute values}\label{s:absolute}
+\begin{lemma}\label{l:absolute}
+For $z\in\D_d$, one has $|z|\in\D_d$ and $q(|z|,|z|)=q(z,z)$. Consequently, for bodies $U,W$ with $q(U,U)>0$,
+\begin{equation}\label{e:absolute}
+ q(|z|,W)^2\le
+ \left(\frac{2q(|z|,U)^2}{q(U,U)}-q(z,z)\right)N_{q,U}(W)^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $z=h_X-h_Y$ and $H=\conv(X\cup Y)$. Its positive and negative parts are $z^+=h_H-h_Y$ and $z^-=h_H-h_X$. We show $q(z^+,z^-)=0$. For any compact convex summand $D$, the union of $D+H+X$ and $D+H+Y$ is $D+2H$. Indeed every point of $H$ is of the form $(1-t)x+ty$ with $x\in X$, $y\in Y$ and $0\le t\le1$. Its double belongs to $H+X$ for $t\le1/2$ and to $H+Y$ for $t\ge1/2$. The intersection is $D+X+Y$. One inclusion follows from $X,Y\subset H$. For the other, any point of the intersection satisfies the supporting inequalities with right-hand side
+$h_D+h_H+\min(h_X,h_Y)=h_{D+X+Y}$ in every direction.
+
+Inclusion--exclusion for volume now gives
+\[
+ \vol_d(D+2H)+\vol_d(D+X+Y)
+ =\vol_d(D+H+X)+\vol_d(D+H+Y).
+\]
+Set $D$ equal to each subset sum of the reference bodies and take the alternating sum. In the full mixed difference defining $q(H,H)+q(X,Y)-q(H,X)-q(H,Y)$, all terms with fewer than two test arguments cancel in pairs. The displayed identity cancels the remaining terms. Thus this combination is zero, exactly $q(z^+,z^-)=0$. Since $|z|=z^++z^-$ and $z=z^+-z^-$, their diagonals agree. Apply \eqref{e:schwarz} to $|z|$ and $W$ to obtain \eqref{e:absolute}.
+\end{proof}
+\section{A simplex and a common simple normal fan}\label{s:fan}
+A polytope is a convex hull of finitely many points. For a full-dimensional polytope $P$, its normal fan consists of the cones of vectors whose support maximum is attained on a specified face, together with their faces. We call a polytope $X$ compatible with this fan if $h_X$ is linear on each maximal cone. Thus $X$ may be lower dimensional. A full-dimensional $n$-polytope is \emph{simple} if exactly $n$ facets meet at each vertex. Their normals are then linearly independent.
+
+\begin{lemma}\label{l:simplex}
+Every neighborhood of $0$ in $\R^n$ contains an $n$-simplex $T$ with $0\in\inter T$ whose outward unit facet normals are
+\begin{equation}\label{e:normals}
+ e_1,\ldots,e_n,\qquad u_0=-n^{-1/2}(1,\ldots,1).
+\end{equation}
+At each such normal the projected facet of $T$ has nonempty interior in the corresponding hyperplane.
+\end{lemma}
+\begin{proof}
+Use the half-spaces $\ip{u_i}{x}\le s$ at the normals in \eqref{e:normals}, with $s>0$. Each inequality has $su_i$ as a point of equality where every other inequality is strict. With positive offsets $k_i$ near $s$, the same strict witnesses exist by moving $su_i$ in direction $u_i$. If all $k_i\le b$, then $x_i\le b$ and $\sum_i x_i\ge-\sqrt n\,b$, whence $x_i\ge-(\sqrt n+n-1)b$. Take $s$ small, with $0<k_i<2s$, to obtain containment in the prescribed neighborhood. In the variables $y_i=k_i-x_i$ the inequalities become $y_i\ge0$ and $\sum_i y_i\le\sum_i k_i+\sqrt n\,k_0$, which explicitly gives a simplex. The strict witness for each facet has a relative open neighborhood in its supporting plane. This construction also allows the small generic choice of offsets used in the formalization.
+\end{proof}
+
+\begin{lemma}\label{l:approx}
+Let $T$ be as in Lemma~\ref{l:simplex}. For any finite tuple of bodies $A_1,\ldots,A_s$ there are polytopes $A_{ij}\to A_i$ in the Hausdorff metric and simple full-dimensional polytopes $G_j$ with the following properties. At each $j$, $T$ is compatible with the normal fan of $G_j$, and every $A_{ij}$ has this normal fan. Whenever $T\subset A_i$, one has $T\subset A_{ij}$ for all $j$.
+\end{lemma}
+\begin{proof}
+First take the convex hull of a finite $1/(j+1)$-net in each $A_i$. If $T\subset A_i$, adjoin all vertices of $T$ to that net. The resulting hulls $P_i$ (for the moment suppress $j$) lie in their original bodies, approximate them to the stated accuracy, and retain the specified containments. Choose $p\in\sum_i P_i$ and put $W=-p+\sum_iP_i+T$. Then $T\subset W$, hence $0\in\inter W$. Both $T$ and every $P_i$ are Minkowski summands of $W$.
+
+Write $W=\{x:\ip{u_b}{x}\le h_b,\ b\in I\}$ with an irredundant finite set of unit facet normals. All $h_b$ are positive. We explain why small perturbations of the offsets give the required refinement. For offsets $k$ near $h$, the new region contains $0$ in its interior and lies in $2W$, since $0<k_b<2h_b$. Each facet survives: a relative interior point on the old facet can be moved by $(k_b-h_b)u_b$ while keeping all other inequalities strict. If a subset $J\subset I$ has no common point of equality in $W$, it still has none for all sufficiently small perturbations. Otherwise compactness of $2W$ would give a limit point in $W$ satisfying all the equalities in $J$. There are finitely many subsets. For every linearly dependent subset of normals choose a nonzero dependence $\sum_{b\in J}\gamma_b u_b=0$. Simultaneous equality on this subset requires $\sum_{b\in J}\gamma_b k_b=0$. Avoiding these finitely many proper hyperplanes of offsets makes every active set independent. At a vertex the active normals span $\R^n$, since otherwise a small segment perpendicular to them would pass through the vertex. The resulting polytope $G$ is therefore simple. Each of its vertex cones is contained in an old normal cone: the active normals have a common point $y\in W$ and their nonnegative span is the normal cone at the new vertex.
+
+For completeness, let $W=X+Y$ and write such a point $y=x+z$ with $x\in X$, $z\in Y$. Equality at $y$ in an old facet inequality forces both $x$ and $z$ to attain their individual support maxima. Thus $h_X$ is given by $\ip{x}{\cdot}$ throughout the new vertex cone. This proves compatibility for every summand of $W$. For $t>0$, $P_i+tG$ has the fan of $G$: on each maximal cone both functions are linear, and across each wall the nonzero convex bend of $t h_G$ persists after adding the convex function $h_{P_i}$. In particular, its exposed face in a facet direction contains a translate of the corresponding facet of $tG$. Since $0\in G$, enlargement preserves all lower inclusions. For each $j$ choose $t_j>0$ so small that $d_H(P_i+t_jG,P_i)<1/(j+1)$ for all $i$. This proves the assertion even if the radii of the successive $G_j$ are unbounded.
+\end{proof}
+
+\begin{lemma}\label{l:heights}
+Let $\F$ be the normal fan of a simple polytope $G$ in $\R^n$, with unit ray generators $u_i$, $i\in I$. Every array $x=(x_i)_{i\in I}$ has a unique positively homogeneous extension $Ex$ linear on each cone of $\F$. It is a difference of support functions of polytopes compatible with $\F$.
+\end{lemma}
+\begin{proof}
+On a vertex cone the incident normals are a basis. Its linear extension is unique, and two adjacent extensions agree on their common face because they agree on its generators. For a vertex $v$ of $G$ let $d_v$ solve $\ip{u_i}{d_v}=x_i$ on its incident facets. Let $h_i=h_G(u_i)$. Choose $s>0$ so large that $\ip{u_i}{s v+d_v}\le s h_i+x_i$ for every vertex and facet. At an incident facet equality holds for all $s$; otherwise $h_i-\ip{u_i}{v}>0$, and there are finitely many pairs. If $X=\conv\{s v+d_v:v\ \text{a vertex of }G\}$, then on the cone at $v$ the support of $X$ is attained at $sv+d_v$. This follows by multiplying the incident inequalities by the nonnegative coefficients of a vector in that cone and summing. Hence $h_X-h_{sG}=Ex$ everywhere. In particular the construction recovers any compatible support function from its ray values.
+\end{proof}
+
+\section{One replacement on a simple normal fan}\label{s:replace}
+Throughout this section $n\ge3$. Fix a simple normal fan $\F$, and let $R,T$ and the $(n-3)$-tuple $\HH$ consist of compatible polytopes. Assume $0\in\inter T$, $T\subset R$, and that $F_iR$ has nonempty interior in $u_i^\perp$ for each ray of $\F$. In the application $T$ is the fixed simplex and the remaining references contain it. Write
+\begin{equation}\label{e:qp}
+ q=V_n(\cdot,\cdot,R,\HH),\qquad p=V_n(\cdot,\cdot,T,\HH).
+\end{equation}
+We require $p(T,T)>0$. This implies positivity for the other diagonals below by monotonicity. Write $r_i=h_R(u_i)>0$ and $t_i=h_T(u_i)$, so $0\le t_i\le r_i$. Arrays and their extensions from Lemma~\ref{l:heights} are identified in pairings; $r$ and $t$ are the arrays of $R$ and $T$.
+
+For $z=h_X-h_Y$, put $z^i=h_{F_iX}-h_{F_iY}$ in the common orthonormal coordinates on $u_i^\perp$. This definition is independent of the representation of $z$: equality of two differences gives $X+Y'=X'+Y$ by uniqueness of support functions. Exposed faces of Minkowski sums are sums of exposed faces, and orthogonal projection is linear. Taking faces and projecting therefore gives the same local difference. Define
+\[
+ q_i(x,y)=V_{n-1}(x^i,y^i,F_i\HH),\qquad
+ \alpha_i=q_i(r,r),\quad w_i=\frac{\alpha_i}{n r_i},\quad
+ L_i y=\frac1n q_i(y,r).
+\]
+The notation $F_i\HH$ means componentwise application to the tuple.
+For compatible arrays $x,y$, \eqref{e:facet} and symmetry give
+\begin{align}
+ q(x,y)&=\sum_i x_i L_i y, \label{e:rows}\\
+ q(x,y)-p(x,y)&=\frac1n\sum_i(r_i-t_i)q_i(x,y). \label{e:diff}
+\end{align}
+To justify the choice of directions, the support function of a sum of compatible polytopes is linear on every cone of $\F$. If its exposed face in direction $w$ has dimension $n-1$, choose a vertex cone containing $w$ and express $w=\sum c_i u_i$ there with $c_i\ge0$. Every point of that face attains every supporting inequality with $c_i>0$, by equality in the sum of the inequalities. At least one such $u_i$ satisfies $\ip{u_i}{w}>0$ because $\ip{w}{w}=1$. Being constant on a face of dimension $n-1$ forces its linear functional to have normal parallel to $w$, and the sign forces $u_i=w$. Thus \eqref{e:facet} applies to this list, even for flat sums. For \eqref{e:rows} use $x$ in the first slot of the formula. For \eqref{e:diff} put $R$ or $T$ in the first slot and subtract. Lemma~\ref{l:heights} and bilinearity extend both identities from genuine compatible polytopes to all arrays.
+
+\begin{lemma}\label{l:correction}
+For each array $f$ put $d=N_{q,R}(f)$. There is an array $g$ with $q(g,R)=0$ such that, writing $e=f-g$, one has
+\begin{gather}
+ -q(g,g)\le d^2,\qquad -p(g,g)\le d^2,\label{e:corr1}\\
+ \sum_i w_i e_i^2\le d^2,\qquad |q(e,e)|\le d^2,\qquad
+ e_i=0\quad\text{if }w_i=0 .\label{e:corr2}
+\end{gather}
+\end{lemma}
+\begin{proof}
+If $\alpha_i=0$, the entire local form is zero. Indeed, the full-dimensional body $F_iR$ contains, after translation and positive dilation, any prescribed body in its hyperplane. Monotonicity in both test slots bounds any nonnegative mixed volume there by a multiple of $\alpha_i$. Extend by bilinearity. If $\alpha_i>0$, Lemma~\ref{l:schwarz} in dimension $n-1$, applied after subtracting the $F_iR$ component, gives
+\begin{equation}\label{e:local}
+ q_i(x,x)\le q_i(x,r)^2/\alpha_i
+\end{equation}
+also for differences $x$. In particular, \eqref{e:diff} implies
+\begin{equation}\label{e:local-sum}
+ q(x,x)-p(x,x)\le\sum_{w_i>0}(L_i x)^2/w_i .
+\end{equation}
+Here $r_i-t_i$ is nonnegative, and its bound by $r_i$ is used only after applying the nonnegative square bound \eqref{e:local}.
+
+Define $W_i=w_i$ and $\rho_i=r_i$ where $w_i>0$, and set $W_i=1$, $\rho_i=0$ elsewhere. On all arrays use the inner product $(x,y)_W=\sum_iW_i x_i y_i$ and define $(Ax)_i=L_i x/W_i$. Equation~\eqref{e:rows} gives $q(x,y)=(x,Ay)_W$. Thus $A$ is self-adjoint. A row of zero weight vanishes by the preceding paragraph, and symmetry gives a zero column there as well. Consequently $L_i\rho=L_i r=w_i r_i$, $A\rho=\rho$, and $q(x,\rho)=q(x,r)$ for all $x$. In particular $q(\rho,\rho)=q(R,R)>0$.
+
+Set $c=q(f,R)/q(R,R)$ and solve
+\begin{equation}\label{e:resolvent}
+ (2\id-A)g=2(f-c\rho).
+\end{equation}
+Indeed, $Ax=2x$ implies $(x,\rho)_W=0$ by self-adjointness and $A\rho=\rho$. Hence $q(x,R)=0$, and $2(x,x)_W=q(x,x)\le0$ by Lemma~\ref{l:schwarz}. The kernel is zero, so the finite-dimensional operator is invertible. Pairing \eqref{e:resolvent} with $\rho$ gives $(g,\rho)_W=0$. It follows that $q(g,R)=q(Ag,R)=0$.
+
+We give the error calculation since it is used with two different mixed forms. From $f=c\rho+g-Ag/2$ and $q(g,Ag)=(Ag,Ag)_W$ one obtains
+\begin{equation}\label{e:defect}
+ d^2=c^2q(R,R)-q(g,g)+(Ag,Ag)_W-\tfrac14 q(Ag,Ag).
+\end{equation}
+All four terms on the right are nonnegative. Also $e=c\rho-Ag/2$, so
+\[
+ (e,e)_W=c^2q(R,R)+\tfrac14(Ag,Ag)_W,\qquad
+ q(e,e)=c^2q(R,R)+\tfrac14 q(Ag,Ag).
+\]
+These identities give \eqref{e:corr2}, including the last assertion by reading \eqref{e:resolvent} on a zero row. They also give $(Ag,Ag)_W-q(g,g)\le d^2$. The left-hand side of this last inequality is
+$\sum_{w_i>0}(L_i g)^2/w_i-q(g,g)$. Combining it with \eqref{e:local-sum} yields $-p(g,g)\le d^2$. The remaining bound in \eqref{e:corr1} follows from \eqref{e:defect}.
+\end{proof}
+\begin{proposition}\label{p:step}
+Under the hypotheses of Section~\ref{s:replace}, set
+\[
+ E_s(z)=\sqrt{s(T,T)}\,N_{s,T}(z),\qquad J_s(z)=s(|z|,T)
+ \quad(s=q,p),\qquad A_0=\frac{q(T,T)}{p(T,T)} .
+\]
+For every array $f$ there is an array $g$ such that
+\begin{align}
+ E_p(g)&\le9E_q(f),\label{e:forward}\\
+ J_q(f-\lin_v)&\le 8A_0E_q(f)+2A_0J_p(g-\lin_v)
+ \qquad(v\in\R^n).\label{e:back}
+\end{align}
+In particular, the choice of $g$ is independent of $v$.
+\end{proposition}
+\begin{proof}
+Use the $g$ of Lemma~\ref{l:correction}, with $d=N_{q,R}(f)$ and $e=f-g$. By symmetry of mixed volume,
+\begin{equation}\label{e:exchange}
+ q(z,T)=p(z,R)\qquad (z\in\D_n).
+\end{equation}
+As $q(g,R)=0$, we have $N_{q,R}(g)^2=-q(g,g)\le d^2$. Thus \eqref{e:schwarz} gives $p(g,R)^2=q(g,T)^2\le d^2 N_{q,R}(T)^2$. Using $-p(g,g)\le d^2$ in the definition of $N_{p,R}(g)$ and then applying \eqref{e:axis} gives
+\begin{equation}\label{e:rawforward}
+ N_{p,T}(g)^2\le
+ \left(1+\frac{2N_{p,R}(T)^2}{p(T,T)}\right)
+ \left(1+\frac{2N_{q,R}(T)^2}{p(R,R)}\right)d^2 .
+\end{equation}
+The corresponding comparison for $f$ is
+\begin{equation}\label{e:rawaxis}
+ d^2\le\left(1+\frac{2N_{q,T}(R)^2}{q(R,R)}\right)N_{q,T}(f)^2 .
+\end{equation}
+
+The first argument in \eqref{e:facet} is unrestricted. Consequently the identity $q(z,R)=\sum_i w_i r_i z(u_i)$ holds for every $z\in\D_n$, including $|e|$, whose linearity cones may differ from those of $\F$. Since $\sum_i w_i r_i^2=q(R,R)$, weighted Cauchy--Schwarz and \eqref{e:corr2} give $q(|e|,R)^2\le q(R,R)d^2$. Applying \eqref{e:absolute} to $e$ with $(U,W)=(R,T)$ bounds $J_q(e)$ by $\sqrt{3}\,d N_{q,R}(T)$. For $z=g-\lin_v$ we have $p(z,z)=p(g,g)$ by translation invariance. Apply \eqref{e:exchange} to $|z|$, and then apply \eqref{e:absolute} to $z$ for the form $p$ with $(U,W)=(T,R)$. The triangle inequality for the integral defining $J_q$ now yields, with $j=J_p(g-\lin_v)$,
+\begin{equation}\label{e:rawback}
+ J_q(f-\lin_v)\le
+ \sqrt{3}\,d N_{q,R}(T)+
+ \sqrt{\left(2j^2/p(T,T)+d^2\right)N_{p,T}(R)^2}.
+\end{equation}
+
+We detail the normalization of these bounds, since the constants must be independent of the fan. Write
+\[
+ b_0=p(T,T),\quad b_1=q(T,T)=p(R,T),\quad
+ b_2=p(R,R)=q(T,R),\quad b_3=q(R,R).
+\]
+The inclusion $T\subset R$ gives $0<b_0\le b_1\le b_2\le b_3$. Ordinary Alexandrov--Fenchel for $p,T,R$ gives $b_0b_2\le b_1^2$. Put
+\[
+ A_0=b_1/b_0,\qquad \beta=b_2/b_1,\qquad \gamma=b_3/b_2,\qquad
+ E=E_q(f),\qquad x=b_1d^2 .
+\]
+Then $1\le\beta\le A_0$ and $\gamma\ge1$. The four squared seminorms used in \eqref{e:rawforward}--\eqref{e:rawback} are
+\begin{align*}
+ N_{q,T}(R)^2&=2b_2^2/b_1-b_3, & N_{q,R}(T)^2&=2b_2^2/b_3-b_1,\\
+ N_{p,R}(T)^2&=2b_1^2/b_2-b_0, & N_{p,T}(R)^2&=2b_1^2/b_0-b_2 .
+\end{align*}
+Substitute in \eqref{e:rawaxis} and \eqref{e:rawforward}, multiplying by $b_1$ and $b_0$, respectively, to obtain
+\[
+ x\le(4\beta/\gamma-1)E^2\le4\beta E^2,\qquad
+ E_p(g)^2\le (4A_0/\beta-1)(1+4/\gamma-2/\beta)x/A_0 .
+\]
+The first factor in the product is nonnegative, the second is at most $5$, and $x\ge0$. Hence $E_p(g)^2\le(4A_0/\beta)\,5(4\beta E^2)/A_0=80E^2$, which implies \eqref{e:forward}. The two summands in \eqref{e:rawback} become
+\[
+ \sqrt{3(2\beta/\gamma-1)x},\qquad
+ \sqrt{2A_0(2A_0-\beta)j^2+(2A_0-\beta)x}.
+\]
+Using $x\le4A_0 E^2$ and $\beta/\gamma\le A_0$, the first is at most $\sqrt{24}\,A_0E\le5A_0E$. The second is at most $2A_0 j+\sqrt{8}\,A_0E\le2A_0j+3A_0E$. This proves \eqref{e:back}.
+\end{proof}
+
+\section{Iteration with a fixed simplex}\label{s:iteration}
+For fixed $T$ we retain the notation $E_q,J_q$ of Proposition~\ref{p:step} for any mixed form $q$ with $q(T,T)>0$.
+
+\begin{lemma}\label{l:positive}
+If one mixed volume of bodies in dimension $d\ge2$ is positive, then $V_d(U[d])>0$ for every body $U$ with interior. When $d\ge3$, positivity also holds for every full-dimensional body in dimension $d-1$.
+\end{lemma}
+\begin{proof}
+The first statement also follows from $V_d(U[d])=\vol_d(U)$. We give the argument used by the formal proof, which does not take diagonal positivity as an input. Suppose $q_{\mathcal G}(X,Y)=V_d(X,Y,\mathcal G)>0$. For fixed $U$ with interior, translates of positive dilates of $U$ contain $X$ and $Y$, respectively. Translation invariance, homogeneity and monotonicity give $q_{\mathcal G}(X,Y)\le c_X c_Y q_{\mathcal G}(U,U)$ with $c_X,c_Y>0$. Hence $q_{\mathcal G}(U,U)>0$. Replacing one entry $G_i$ of $\mathcal G$ by $U$ gives a tuple $\mathcal G'$ with $q_{\mathcal G'}(G_i,U)=q_{\mathcal G}(U,U)>0$. Apply the same argument to $\mathcal G'$ and repeat until every entry is $U$.
+
+For the second assertion take the simplex $T$ of Lemma~\ref{l:simplex} in dimension $d$. By what we have just proved, $V_d(T[d])>0$. Applying \eqref{e:facet} with all arguments equal to $T$ gives
+\[
+ 0<d V_d(T[d])=\sum_{i=0}^{d} h_T(u_i)V_{d-1}(F_iT[d-1]).
+\]
+At least one term is positive. Since $h_T(u_i)>0$, this gives a positive mixed volume in dimension $d-1$. The first part of the proof now applies in that dimension. In particular, \emph{each} facet of $T$ has positive $(d-1)$-dimensional self-mixed volume, since each has relative interior.
+\end{proof}
+
+\begin{lemma}\label{l:terminal}
+Let $q=V_n(\cdot,\cdot,\mathcal G)$, $q(T,T)>0$. Suppose the measure $S_{T,\mathcal G}$ is supported on $n$ linearly independent unit vectors $u_1,\ldots,u_n$ and at most one further vector $u_0$. For every $z\in\D_n$ there is a $v\in\R^n$ with
+\[
+ J_q(z-\lin_v)=|q(z,T)|\le E_q(z).
+\]
+\end{lemma}
+\begin{proof}
+Solve $\ip{v}{u_i}=z(u_i)$, $1\le i\le n$, using linear independence. On the support, $z-\lin_v$ is zero except possibly at $u_0$ and therefore has constant weak sign. Its absolute integral is the absolute value of its integral. As the integral of $\lin_v$ is zero, \eqref{e:area} proves the identity. Inequality~\eqref{e:schwarz} and $N_{q,T}(T)^2=q(T,T)$ give the bound.
+\end{proof}
+
+\begin{proposition}\label{p:iteration}
+Let $n\ge3$, $r=n-2$, and let $T$ be the simplex in Lemma~\ref{l:simplex}. Let $C_1,\ldots,C_r$ have the same simple normal fan $\F$, with $T$ compatible with $\F$ and contained in every $C_i$. Write $q=V_n(\cdot,\cdot,\cc)$, $q_*=V_n(\cdot,\cdot,T[r])$, and suppose $q_*(T,T)>0$. For each difference $f$ linear on the cones of $\F$ there is $v\in\R^n$ such that
+\begin{equation}\label{e:iteration}
+ J_q(f-\lin_v)\le
+ \left(18^r+8\sum_{k=0}^{r-1}18^k\right)
+ \frac{q(T,T)}{q_*(T,T)}\,E_q(f).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $q_k$ denote the form obtained by replacing the first $k$ references by $T$ and put $b_k=q_k(T,T)$. Then $q_0=q$, $q_r=q_*$ and $b_0\ge\cdots\ge b_r>0$. Begin with $f_0=f$. At stage $k<r$, permute the remaining slots to put $R=C_{k+1}$ first. The other references, including those already replaced, are compatible with $\F$. The facets of $R$ have dimension $n-1$ at every ray, since its normal fan is $\F$. Proposition~\ref{p:step} gives $f_{k+1}$ on the same fan. Write $E_k=E_{q_k}(f_k)$ and $J_k(v)=J_{q_k}(f_k-\lin_v)$. Then
+\[
+ E_{k+1}\le9E_k,\qquad
+ J_k(v)\le8(b_k/b_{k+1})E_k+2(b_k/b_{k+1})J_{k+1}(v)
+ \quad(v\in\R^n).
+\]
+The choices of all $f_k$ precede the choice of $v$. The measure $S_{T[r+1]}$ of the simplex is supported on the $n+1$ normals in \eqref{e:normals} by \eqref{e:facet}. Lemma~\ref{l:terminal} now gives a single $v$ with $J_r(v)\le E_r$. Substituting backwards, consecutive mass ratios cancel and give
+\[
+ J_0(v)\le2^r(b_0/b_r)J_r(v)
+       +8\sum_{k=0}^{r-1}2^k(b_0/b_{k+1})E_k .
+\]
+Since $E_k\le9^kE_0$ and $b_{k+1}\ge b_r$, this is \eqref{e:iteration}.
+\end{proof}
+\section{Passage to arbitrary reference bodies}\label{s:limit}
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Assume \textup{(\ref{i:eq})}, put $a=Q(K,L)/Q(L,L)>0$ and $f=h_K-a h_L$. By Lemma~\ref{l:radical}, $Q(f,z)=0$ for all $z\in\D_n$. We first take $n\ge3$ and put $r=n-2$.
+
+\smallskip\noindent\emph{Choice of approximants.}
+Translate each $C_i$ independently so that $0\in\inter C_i$. Translation invariance in the reference slots leaves $Q$ unchanged, hence leaves every $S_{Z,\cc}$ unchanged by \eqref{e:area} and uniqueness. The common intersection of these interiors contains an open neighborhood of $0$. Fix a simplex $T$ from Lemma~\ref{l:simplex} inside that neighborhood. Apply Lemma~\ref{l:approx} to $C_1,\ldots,C_r,K,L$, keeping $T$ fixed. Denote the approximating bodies by $C_{1j},\ldots,C_{rj},K_j,L_j$ and put
+\[
+ \cc_j=(C_{1j},\ldots,C_{rj}),\quad q_j=V_n(\cdot,\cdot,\cc_j),
+ \quad f_j=h_{K_j}-a h_{L_j},\quad \mu_j=S_{T,\cc_j}.
+\]
+The body $T$ is contained in each $C_{ij}$ and their normal fan is simple and common at each $j$. By Lemma~\ref{l:positive} and monotonicity,
+$q_j(T,T)\ge q_*(T,T)=V_n(T[n])>0$, where $q_*=V_n(\cdot,\cdot,T[r])$.
+
+\smallskip\noindent\emph{Vanishing of the error.}
+Joint Hausdorff continuity gives $q_j(T,T)\to Q(T,T)$ and $q_j(f_j,T)\to Q(f,T)=0$. The signed diagonal also converges, since
+\[
+ q_j(f_j,f_j)=q_j(K_j,K_j)-2a q_j(K_j,L_j)+a^2 q_j(L_j,L_j)
+ \longrightarrow Q(f,f)=0.
+\]
+It follows that
+\[
+ E_{q_j}(f_j)^2=2q_j(f_j,T)^2-q_j(T,T)q_j(f_j,f_j)\longrightarrow0 .
+\]
+The denominators $q_*(T,T)$ in \eqref{e:iteration} are fixed and positive, and the numerators $q_j(T,T)$ are bounded. Thus Proposition~\ref{p:iteration} yields vectors $v_j$ with
+\begin{equation}\label{e:small}
+ \frac1n\int_{\sph}|f_j-\lin_{v_j}|\dd\mu_j=J_{q_j}(f_j-\lin_{v_j})\longrightarrow0 .
+\end{equation}
+
+\smallskip\noindent\emph{Compactness of the translations.}
+For $v\in\R^n$ the line segment $[-v,v]$ has support function $|\lin_v|$. Let $m_i=V_{n-1}(F_iT[n-1])$ at the $n$ coordinate normals $u_i=e_i$. Each $m_i$ is positive by Lemmas~\ref{l:simplex} and \ref{l:positive}. Monotonicity in the reference slots and \eqref{e:facet} give
+\begin{align}
+ \int_{\sph}|\lin_v|\dd\mu_j
+ &=nq_j([-v,v],T)\ \ge\ n q_*([-v,v],T)\nonumber\\
+ &\ge \sum_{i=1}^{n}m_i|\ip{v}{e_i}|
+ \ \ge\ \left(\min_{1\le i\le n}m_i\right)\norm{v}_2 .\label{e:segment}
+\end{align}
+The omitted term at $u_0$ is nonnegative. Hausdorff convergence gives $f_j\to f$ uniformly on $\sph$, and $\mu_j(\sph)=nq_j(B,T)$ is bounded. The triangle inequality bounds $\int|\lin_{v_j}|\dd\mu_j$ by $\int|f_j-\lin_{v_j}|\dd\mu_j+\norm{f_j}_\infty\mu_j(\sph)$, which is bounded by \eqref{e:small}. Consequently \eqref{e:segment} bounds $(v_j)$, and a subsequence converges to a vector $v$.
+
+Let $\mu=S_{T,\cc}$. Along this subsequence, $|f_j-\lin_{v_j}|$ converges uniformly to $|f-\lin_v|$, and $\mu_j$ converges weakly to $\mu$ by Section~\ref{s:forms}. Replacing the integrand by its uniform limit costs at most the uniform error times $\mu_j(\sph)$. Weak convergence for the resulting fixed continuous integrand and \eqref{e:small} give
+\begin{equation}\label{e:vanish}
+ Q(|f-\lin_v|,T)=\frac1n\int_{\sph}|f-\lin_v|\dd\mu=0 .
+\end{equation}
+
+\smallskip\noindent\emph{All test bodies.}
+Set $z=f-\lin_v$. Translation invariance gives $Q(z,z)=Q(f,f)=0$. Also $Q(T,T)\ge V_n(T[n])>0$. For every $Z\in\K^n$, \eqref{e:absolute} for $(q,U,W)=(Q,T,Z)$ and \eqref{e:vanish} imply $Q(|z|,Z)^2\le0$. By \eqref{e:area} the nonnegative continuous function $|z|$ has integral zero against $S_{Z,\cc}$. If it were positive at any point of the support, continuity would give a neighborhood of that point on which it is bounded below by a positive number. That neighborhood has positive measure, contradicting the zero integral. This proves \textup{(\ref{i:all})}. The subsequence and $v$ were chosen using the single measure sequence $(\mu_j)$, before choosing $Z$.
+
+For $n=2$, the tuple $\cc$ is empty. Take $T$ to be a triangle as in Lemma~\ref{l:simplex}. The planar polygon formula of Section~\ref{s:forms} places $S_T$ on its three edge normals. Lemma~\ref{l:positive} gives $Q(T,T)>0$. By Lemma~\ref{l:radical}, $E_Q(f)=0$, and Lemma~\ref{l:terminal} gives $Q(|f-\lin_v|,T)=0$ for some $v$. The preceding all-test argument now proves \textup{(\ref{i:all})} in dimension two as well.
+
+Finally \textup{(\ref{i:all})} implies \textup{(\ref{i:ball})} by choosing $Z=B$. For \textup{(\ref{i:ball})} suppose that $h_K-a h_L=\lin_v$ on $\supp S_{B,\cc}$. By \eqref{e:supportdom} the identity holds on $\supp S_{Z,\cc}$ for $Z=K$ and $Z=L$. Integrate against the two measures, use $\int\lin_v\dd S_{Z,\cc}=0$, and obtain
+\[
+ Q(K,K)=aQ(L,K),\qquad Q(K,L)=aQ(L,L).
+\]
+These identities and symmetry yield \textup{(\ref{i:eq})}. The second identity and $Q(K,L)>0$ also give $Q(L,L)>0$ and determine $a$ uniquely.
+\end{proof}
+
+\begin{corollary}[Prescribed multiplier]\label{c:measure}
+Let $C_1,\ldots,C_{n-2}$ have nonempty interior, let $K,L\in\K^n$, and fix $a\ge0$. If $S_{K,\cc}=aS_{L,\cc}$ as measures, there exists $v\in\R^n$ such that
+\[
+  h_K(u)-a h_L(u)=\lin_v(u)
+  \qquad\bigl(Z\in\K^n,\ u\in\supp S_{Z,\cc}\bigr).
+\]
+This holds for every value of $Q(K,L)$. In particular, the assertion applies to two independently chosen full-dimensional reference bodies in dimension four.
+\end{corollary}
+\begin{proof}
+Put $Y=aL$, with $0L=\{0\}$. By \eqref{e:area}, symmetry and homogeneity, $Q(K,Z)=Q(Y,Z)$ for every $Z$. Set $X=K+B$ and $W=Y+B$. Bilinearity gives $Q(X,Z)=Q(W,Z)$ for every $Z$. Taking $Z=X,W$ and using symmetry gives
+\[
+  Q(X,X)=Q(X,W)=Q(W,W).
+\]
+To see that this common value is positive, translate each $C_i$ so that it contains a ball of radius $r_i>0$. Monotonicity and homogeneity give
+$Q(B,B)\ge(\prod_i r_i)\vol_n(B)>0$, with the empty product interpreted as $1$. Nonnegativity and bilinearity now give $Q(W,W)\ge Q(B,B)>0$. Thus $X,W$ satisfy the equality and positivity assumptions of Theorem~\ref{t:main}.
+
+There exist $b>0$ and $v$ such that $h_X-bh_W=\lin_v$ on $\supp S_{B,\cc}$. Integrating there and using $\int\lin_v\dd S_{B,\cc}=0$ gives $Q(X,B)=bQ(W,B)$. We already know $Q(X,B)=Q(W,B)$, and $Q(W,B)\ge Q(B,B)>0$. Hence $b=1$. Subtracting $h_B$ from both support functions gives the asserted identity with the original multiplier $a$ on $\supp S_{B,\cc}$. Inclusion~\eqref{e:supportdom} gives the same identity on $\supp S_{Z,\cc}$ for every $Z$, with the same vector $v$.
+\end{proof}
+
+\begin{remark}[The zero mixed-volume boundary]\label{r:zero}
+If $Q(K,L)=0$ and all references have interior, the mixed-volume positivity criterion \cite[Lemma~2.2]{SVH23} implies that $K$ or $L$ is a point, or that both are parallel segments. Indeed, any subtuple containing a full-dimensional reference has Minkowski sum of dimension $n$, so only the dimension tests for $K$, $L$, and $K+L$ can fail. When both $K,L$ have positive dimension the only failure is $\dim(K+L)<2$, which forces both to be parallel nontrivial segments. They are then positively homothetic up to translation on the whole sphere. If just $\dim K>0$ is assumed, the point example in Section~\ref{s:intro} shows why the unqualified converse can fail. The ball--point example also has a separate formal proof, indexed in Appendix~\ref{s:lean}.
+\end{remark}
+
+\appendix
+\section{Correspondence with the Lean proof}\label{s:lean}
+The accompanying Lean~4 project uses mathlib~v4.19.0. Declaration names in this appendix are relative to the namespace \decl{AFEquality}.
+
+\subsection*{The formal statement}
+A body is a nonempty compact convex subset of $\mathbb R^n$ represented in real coordinates; directions satisfy $\sum_i u_i^2=1$. The support function is the supremum of the Euclidean scalar product over the body. The definition \decl{mixedQ} uses coordinate Lebesgue volume. With $A_1,\ldots,A_n$ denoting all its arguments, it is
+\[
+ \frac{1}{n!}\sum_{I\subseteq\{1,\ldots,n\}}(-1)^{n-|I|}
+       \vol_n\!\left(\sum_{i\in I} A_i\right),
+ \qquad \sum_{i\in\varnothing}A_i=\{0\}.
+\]
+The volume polynomial identifies this expression with the usual mixed volume, as in Section~\ref{s:forms}. The declaration \decl{euclideanMixedArea_spec} gives the finite positive measure characterized by \eqref{e:area} for every compact convex test body, and \decl{euclideanMixedArea_unique} proves uniqueness. Membership in its support means that every open neighborhood has nonzero measure.
+
+The declaration \decl{paper_unconditional} has type \decl{PaperTheorem}. It gives the equivalence of \textup{(\ref{i:eq})} and \textup{(\ref{i:ball})} for any measure representing the mixed volume at the unit ball. The declaration \decl{loritz_positive_actual} specializes it to the Euclidean ball and its mixed area measure. The passage from \textup{(\ref{i:ball})} to \textup{(\ref{i:all})} restricts a single identity by the support inclusion \decl{area_support_subset_ball}. Integration against $S_{L,\cc}$ then gives $Q(K,L)=aQ(L,L)$, which determines $a$. The companion file \decl{checks/ManuscriptTarget.lean} verifies the all-test equivalence, the formula for every admissible multiplier, and the all-test statement of Corollary~\ref{c:measure}.
+
+\subsection*{Construction of the geometric inputs}
+The paper uses the classical formulas of Section~\ref{s:forms}. The formal proof constructs the mixed area measures by dimension induction. For a full-dimensional polytope $P$ with unit facet normals $u_i$, its first variation in a direction $X\in\K^d$ is $\sum_i h_X(u_i)\vol_{d-1}(F_iP)$. The proof of \decl{finite_area_next} polarizes this formula on a common set of facet normals. More precisely, fix $d-1$ reference polytopes $A_j$ and a finite family of test polytopes. Choose a common Minkowski sum $W$ of all these polytopes and a full-dimensional simplex, and translate it to contain $0$ in its interior. For each $X$ in the test family, the polytopes
+\[
+  eW+\sum_{j\in I} A_j+sX,\qquad e>0,\quad 0\le s\le1,
+\]
+are Minkowski summands of $(e+1)W$ and have the facet normals of $W$. In the alternating sum over $I$, the facet areas contribute their $(d-1)$st differences. By the induction hypothesis these differences are independent of the base polytope and equal $(d-1)!$ times the mixed volumes of the projected facets. Integrating the resulting constant right derivative in $s$, then sending $e\downarrow0$, gives one positive discrete measure satisfying \eqref{e:area} for every $X$ in the finite family.
+
+Including a fixed simplex with $h_T\ge b>0$ in each test family bounds these measures' total masses by $dV_d(T,A_1,\ldots,A_{d-1})/b$. Weak compactness yields a measure satisfying all polytopal test identities simultaneously; Hausdorff approximation extends the representation to arbitrary bodies. The planar construction starts the induction. The resulting \decl{all_euclidean_area_families} supplies the remaining input of \decl{paper_of_finite_area_from_five}. The proof of that reduction also derives ordinary Alexandrov--Fenchel in higher dimensions from its lower-dimensional form. Thus \decl{paper_unconditional} takes no external geometric hypotheses beyond the data and hypotheses in the theorem itself.
+
+\par\medskip
+\newcommand{\proofrow}[2]{#1 & #2\\[2pt]}
+\begingroup\small
+\setlength{\LTpre}{4pt}\setlength{\LTpost}{6pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.34\linewidth}@{\hspace{.02\linewidth}}>{\raggedright\arraybackslash}p{.62\linewidth}@{}}
+\toprule
+Argument in the text & Lean declarations\\
+\midrule\endfirsthead
+\toprule
+Argument in the text (continued) & Lean declarations\\
+\midrule\endhead
+\bottomrule\endfoot
+\bottomrule\endlastfoot
+\proofrow{Seminorm and equality, Lemmas~\ref{l:schwarz}--\ref{l:radical}}{\decl{areaFamily.primitive_of_AF}, \decl{positive_equality_radical}}
+\proofrow{Absolute values, Lemma~\ref{l:absolute}}{\decl{hull_orthogonality}, \decl{areaFamily.absolute_moment_of_AF}}
+\proofrow{Simplex and approximation, Section~\ref{s:fan}}{\decl{coordinate_simplex_in}, \decl{simultaneous_fan_sequence}, \decl{fan_body_generators}}
+\proofrow{Face formulas and correction, Section~\ref{s:replace}}{\decl{virtual_formulas_from_polytope_formula}, \decl{facet_correction_with_null_rows}}
+\proofrow{One replacement, Proposition~\ref{p:step}}{\decl{polytope_forward_reverse}, \decl{four_mass_replacement}, \decl{intrinsic_geometric_step}}
+\proofrow{Positivity, Lemma~\ref{l:positive}}{\decl{positive_diagonal_of_mixed}, \decl{positive_diagonal_of_upper_facet}}
+\proofrow{Interpolation and iteration, Lemma~\ref{l:terminal} and Proposition~\ref{p:iteration}}{\decl{simplex_terminal_energy}, \decl{all_references_facet_estimate}}
+\proofrow{Limit and common translation, Section~\ref{s:limit}}{\decl{terminal_energy_radical_limit}, \decl{fixed_terminal_all_supports}, \decl{areaFamily.zero_at_all_axes}}
+\proofrow{Theorem~\ref{t:main}, ball and all tests}{\decl{loritz_positive_actual}, \decl{Manuscript.equality_iff_all_tests}, \decl{Manuscript.scale_unique}}
+\proofrow{Prescribed multiplier, Corollary~\ref{c:measure}}{\decl{proportional_areas_common_translation}, \decl{Manuscript.proportional_all_tests}}
+\proofrow{Ball and point at zero mixed volume}{\decl{ball_point_zero_branch}}
+\end{longtable}
+\endgroup
+\subsection*{Reproducing the checks}
+Extract the companion archive, enter \decl{AFLean}, and run
+\begin{verbatim}
+lake exe cache get
+sh verify.sh --full
+lake build AFEquality.ProportionalAreas
+lake env lean -DwarningAsError=true checks/ManuscriptTarget.lean
+\end{verbatim}
+The full check builds the project, requires the exact declaration \decl{paper_unconditional : PaperTheorem}, and inspects its transitive axiom dependencies. The last command checks the additional statements indexed under \decl{Manuscript}. The reported axioms are \decl{propext}, \decl{Classical.choice}, and \decl{Quot.sound}. Two further checks in the archive independently expand the geometric definitions (\decl{checks/PolarizedVolumeTarget.lean}) and replay the underlying project declarations in the Lean kernel (\decl{checks/ReplayClosed.lean}).
+
+\begin{thebibliography}{9}
+\bibitem{HR}
+D. Hug and P.~A. Reichert, Extremizers of the Alexandrov--Fenchel inequality within a new class of convex bodies, \emph{Adv. Geom.} \textbf{25} (2025), 13--38. \href{https://doi.org/10.1515/advgeom-2024-0030}{doi:10.1515/advgeom-2024-0030}.
+
+\bibitem{Sch85}
+R. Schneider, On the Aleksandrov--Fenchel inequality, \emph{Ann. New York Acad. Sci.} \textbf{440} (1985), 132--141. \href{https://doi.org/10.1111/j.1749-6632.1985.tb14547.x}{doi:10.1111/j.1749-6632.1985.tb14547.x}.
+
+\bibitem{SchSurvey}
+R. Schneider, Equality in the Aleksandrov--Fenchel inequality---present state and new results, in \emph{Intuitive Geometry} (Szeged, 1991), Colloq. Math. Soc. J\'anos Bolyai, vol.~63, North-Holland, Amsterdam, 1994, 425--438.
+
+\bibitem{SchBook}
+R. Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory}, second expanded ed., Encyclopedia Math. Appl., vol.~151, Cambridge University Press, Cambridge, 2014.
+
+\bibitem{SVH19}
+Y. Shenfeld and R. van Handel, Mixed volumes and the Bochner method, \emph{Proc. Amer. Math. Soc.} \textbf{147} (2019), 5385--5402. \href{https://doi.org/10.1090/proc/14651}{doi:10.1090/proc/14651}.
+
+\bibitem{SVH23}
+Y. Shenfeld and R. van Handel, The extremals of the Alexandrov--Fenchel inequality for convex polytopes, \emph{Acta Math.} \textbf{231} (2023), 89--204. \href{https://arxiv.org/abs/2011.04059}{arXiv:2011.04059}.
+\bibitem{vHW}
+R. van Handel and S. Wang, On Minkowski's monotonicity problem, preprint (2025), \href{https://arxiv.org/abs/2507.20082}{arXiv:2507.20082}.
+\end{thebibliography}
+\end{document}
