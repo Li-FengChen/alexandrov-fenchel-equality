@@ -4,7 +4,17 @@
 
 ## 项目说明
 
-本项目研究 Alexandrov–Fenchel（AF）不等式何时取等，并用 Lean 4 形式化主定理、指定比例推论及零混合体积时的球与单点反例。
+### 中文简介
+
+本项目研究 Alexandrov–Fenchel 不等式的取等条件。在任意维数 $`n\ge 2`$ 下，若所有参照体都有非空内部，且两个待比较凸集与参照体的混合体积为正，则不等式取等当且仅当其中一个凸集经正比例缩放和平移后，其支撑函数与另一个凸集的支撑函数在单位球对应的混合面积测度支撑上相同。同一组缩放和平移参数适用于所有凸测试体。论文还证明，若一个混合面积测度等于另一个乘以给定的非负系数，则可沿用该比例得到共同平移，即使原混合体积为零。
+
+证明用具有共同简单法扇的多面体逼近凸集，通过与面数无关的误差估计，将参照体逐个替换为同一个内接单纯形，再把结果传到极限。配套 Lean 4 工程形式化了主定理、指定比例推论，以及零混合体积时的球与单点反例。
+
+### English Introduction
+
+This project studies equality in the Alexandrov–Fenchel inequality. In every dimension $`n\ge 2`$, when the reference bodies have nonempty interior and the mixed volume of the two convex sets with those bodies is positive, equality holds exactly when one set can be scaled by a positive factor and translated so that its support function agrees with that of the other set on the support of the mixed area measure associated with the Euclidean unit ball and the reference bodies. The same dilation and translation work on the corresponding support for every convex test body. If one mixed area measure is a prescribed nonnegative multiple of the other, a separate corollary gives a common translation with that factor even when the original mixed volume is zero.
+
+The proof approximates the convex sets by polytopes with common simple normal fans. An estimate independent of the number of facets allows the reference bodies to be replaced one at a time by a fixed inscribed simplex before passing to the limit. The accompanying Lean 4 project formalizes the equality theorem, the prescribed-factor corollary, and a ball–point counterexample at zero mixed volume.
 
 ### 研究背景
 
