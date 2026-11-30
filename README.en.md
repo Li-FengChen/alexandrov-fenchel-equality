@@ -8,6 +8,10 @@ This project studies equality in the Alexandrov–Fenchel inequality. In every d
 
 The proof approximates the convex sets by polytopes with common simple normal fans. An estimate independent of the number of facets allows the reference bodies to be replaced one at a time by a fixed inscribed simplex before passing to the limit. The accompanying Lean 4 project formalizes the equality theorem, the prescribed-factor corollary, and a ball–point counterexample at zero mixed volume.
 
+### AI disclosure
+
+The manuscript in this repository was generated using **ChatGPT 6.2 Astra** with reasoning set to **Extra High** (极高). The repository includes the Lean 4 formalization source files and verification records.
+
 ### Research background
 
 The Alexandrov–Fenchel (AF) inequality is a fundamental inequality for mixed volumes in convex geometry. In dimension $`n\ge 2`$, fix $`n-2`$ reference bodies $`\mathcal C=(C_1,\ldots,C_{n-2})`$ and write $`Q(X,Y)=V_n(X,Y,C_1,\ldots,C_{n-2})`$. The inequality states that $`Q(K,L)^2\ge Q(K,K)Q(L,L)`$. The equality problem asks what equality says about the shapes and relative positions of the two convex sets.

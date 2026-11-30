@@ -18,6 +18,12 @@ This project studies equality in the Alexandrov–Fenchel inequality. In every d
 
 The proof approximates the convex sets by polytopes with common simple normal fans. An estimate independent of the number of facets allows the reference bodies to be replaced one at a time by a fixed inscribed simplex before passing to the limit. The accompanying Lean 4 project formalizes the equality theorem, the prescribed-factor corollary, and a ball–point counterexample at zero mixed volume.
 
+### AI 生成说明 / AI Disclosure
+
+本仓库的论文稿件使用 **ChatGPT 6.2 Astra** 生成，推理档位为 **「极高」**。仓库附有 Lean 4 形式化源码及其复核记录。
+
+The manuscript in this repository was generated using **ChatGPT 6.2 Astra** with reasoning set to **Extra High** (极高). The repository includes the Lean 4 formalization source files and verification records.
+
 ### 研究背景
 
 AF 不等式是凸几何中关于混合体积的基本不等式。在 $`n\ge 2`$ 维空间固定 $`n-2`$ 个参照体 $`\mathcal C=(C_1,\ldots,C_{n-2})`$ 后，记 $`Q(X,Y)=V_n(X,Y,C_1,\ldots,C_{n-2})`$。不等式断言 $`Q(K,L)^2\ge Q(K,K)Q(L,L)`$。取等问题问的是，数值上的等号对两个凸集的形状和相对位置意味着什么。
