@@ -31,7 +31,7 @@ Schneider's survey attributes to A. Loritz a conjecture characterizing equality 
 | Resource | Contents |
 | --- | --- |
 | [Paper PDF](equality%20in%20the%20alexandrov%E2%80%93fenchel%20inequality%20with%20full-dimensional%20reference%20bodies.pdf) · [LaTeX source](Loritz-A.tex) | The mathematical proof and its correspondence with the Lean declarations. |
-| [Research notes (original Chinese)](docs/AF_取等条件研究笔记.md) | The November 26, 2026 version records known equality classifications, candidate proofs, quantitative estimates, and progress on the Lean formalization. |
+| [Research notes (Chinese)](docs/AF_取等条件研究笔记.md) | The November 26, 2026 version records known equality classifications, candidate proofs, quantitative estimates, and progress on the Lean formalization. |
 | [Lean project](AFLean/) · [All proof modules](AFLean/AFEquality/) | Browse all 192 original `.lean` files directly on GitHub. |
 | [Main theorem source](AFLean/AFEquality/AllFiniteAreas.lean#L83) · [Manuscript checks](AFLean/checks/ManuscriptTarget.lean) | Start with the main theorem, the all-test-body statement, and the prescribed-factor corollary. |
 | [Original Lean ZIP](AF_Lean_Verification.zip) | Download the original companion archive. |
@@ -41,7 +41,7 @@ Schneider's survey attributes to A. Loritz a conjecture characterizing equality 
 
 Sections 1–5 introduce the known classifications and worked examples. Sections 38–46 trace the proof through a fixed simplex, successive replacement of the reference bodies, and an error bound independent of the number of facets. Sections 47–49 document the reduction with five classical geometric inputs. Sections 56–58 record the construction of the mixed area formula, the closed theorem in arbitrary dimensions, the prescribed-factor corollary, and the zero-mixed-volume counterexample.
 
-The notes retain the assumptions and pending steps of earlier approaches. For the main statements, consult Theorem 1.1 and Corollary 6.1 of the paper and the companion verification log. The original Markdown preserves the formulas and section numbering. [Download the original notes](https://raw.githubusercontent.com/Li-FengChen/alexandrov-fenchel-equality/main/docs/AF_%E5%8F%96%E7%AD%89%E6%9D%A1%E4%BB%B6%E7%A0%94%E7%A9%B6%E7%AC%94%E8%AE%B0.md) · [Lean verification log](AFLean/verification.txt)
+The notes retain the assumptions and pending steps of earlier approaches. For the main statements, consult Theorem 1.1 and Corollary 6.1 of the paper and the companion verification log. The repository version uses GitHub-compatible math formatting and keeps the original section and equation numbering. [Download the original Markdown](https://raw.githubusercontent.com/Li-FengChen/alexandrov-fenchel-equality/1315c0887c232eaa75673398334dae7fe2f67855/docs/AF_%E5%8F%96%E7%AD%89%E6%9D%A1%E4%BB%B6%E7%A0%94%E7%A9%B6%E7%AC%94%E8%AE%B0.md) · [Lean verification log](AFLean/verification.txt)
 
 ## Main results
 
