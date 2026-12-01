@@ -2,6 +2,8 @@
 
 [中文](README.md) · **English**
 
+**[Download the paper PDF](https://github.com/Li-FengChen/alexandrov-fenchel-equality/raw/refs/heads/main/equality%20in%20the%20alexandrov%E2%80%93fenchel%20inequality%20with%20full-dimensional%20reference%20bodies.pdf)** · [Preview the paper online](equality%20in%20the%20alexandrov%E2%80%93fenchel%20inequality%20with%20full-dimensional%20reference%20bodies.pdf)
+
 ## Project overview
 
 This project studies equality in the Alexandrov–Fenchel inequality. In every dimension $`n\ge 2`$, when the reference bodies have nonempty interior and the mixed volume of the two convex sets with those bodies is positive, equality holds exactly when one set can be scaled by a positive factor and translated so that its support function agrees with that of the other set on the support of the mixed area measure associated with the Euclidean unit ball and the reference bodies. The same dilation and translation work on the corresponding support for every convex test body. If one mixed area measure is a prescribed nonnegative multiple of the other, a separate corollary gives a common translation with that factor even when the original mixed volume is zero.
@@ -30,7 +32,7 @@ Schneider's survey attributes to A. Loritz a conjecture characterizing equality 
 
 | Resource | Contents |
 | --- | --- |
-| [Paper PDF](equality%20in%20the%20alexandrov%E2%80%93fenchel%20inequality%20with%20full-dimensional%20reference%20bodies.pdf) · [LaTeX source](Loritz-A.tex) | The mathematical proof and its correspondence with the Lean declarations. |
+| [Preview the paper PDF](equality%20in%20the%20alexandrov%E2%80%93fenchel%20inequality%20with%20full-dimensional%20reference%20bodies.pdf) · [LaTeX source](Loritz-A.tex) | The mathematical proof and its correspondence with the Lean declarations. |
 | [Research notes PDF (Chinese)](docs/AF_取等条件研究笔记_阅读版.pdf) · [Reading guide](docs/AF_取等条件研究笔记.md) | The November 26, 2026 version records known equality classifications, candidate proofs, quantitative estimates, and progress on the Lean formalization. |
 | [Lean project](AFLean/) · [All proof modules](AFLean/AFEquality/) | Browse all 192 original `.lean` files directly on GitHub. |
 | [Main theorem source](AFLean/AFEquality/AllFiniteAreas.lean#L83) · [Manuscript checks](AFLean/checks/ManuscriptTarget.lean) | Start with the main theorem, the all-test-body statement, and the prescribed-factor corollary. |

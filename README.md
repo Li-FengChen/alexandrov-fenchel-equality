@@ -4,6 +4,8 @@
 
 **中文** · [English](README.en.md)
 
+**[下载论文 PDF](https://github.com/Li-FengChen/alexandrov-fenchel-equality/raw/refs/heads/main/equality%20in%20the%20alexandrov%E2%80%93fenchel%20inequality%20with%20full-dimensional%20reference%20bodies.pdf)** · [在线预览论文](equality%20in%20the%20alexandrov%E2%80%93fenchel%20inequality%20with%20full-dimensional%20reference%20bodies.pdf)
+
 ## 项目说明
 
 ### 中文简介
@@ -42,7 +44,7 @@ Schneider 的综述将用混合面积测度刻画取等的猜想归于 A. Loritz
 
 | 资料 | 内容 |
 | --- | --- |
-| [论文 PDF](equality%20in%20the%20alexandrov%E2%80%93fenchel%20inequality%20with%20full-dimensional%20reference%20bodies.pdf) · [LaTeX 源稿](Loritz-A.tex) | 数学证明，以及论文各步骤与 Lean 声明的对照。 |
+| [在线预览论文 PDF](equality%20in%20the%20alexandrov%E2%80%93fenchel%20inequality%20with%20full-dimensional%20reference%20bodies.pdf) · [LaTeX 源稿](Loritz-A.tex) | 数学证明，以及论文各步骤与 Lean 声明的对照。 |
 | [研究笔记 PDF（中文）](docs/AF_取等条件研究笔记_阅读版.pdf) · [阅读指引](docs/AF_取等条件研究笔记.md) | 2026 年 11 月 26 日版，记录已知取等分类、候选证明、定量估计与 Lean 形式化的进展。 |
 | [Lean 工程目录](AFLean/) · [全部证明模块](AFLean/AFEquality/) | 192 个原始 `.lean` 文件随仓库展开，可直接在 GitHub 打开。 |
 | [主定理源码](AFLean/AFEquality/AllFiniteAreas.lean#L83) · [论文命题检查](AFLean/checks/ManuscriptTarget.lean) | 从主定理、所有测试体版本和指定比例推论开始阅读。 |
