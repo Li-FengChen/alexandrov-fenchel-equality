@@ -43,10 +43,17 @@ Schneider 的综述将用混合面积测度刻画取等的猜想归于 A. Loritz
 | 资料 | 内容 |
 | --- | --- |
 | [论文 PDF](equality%20in%20the%20alexandrov%E2%80%93fenchel%20inequality%20with%20full-dimensional%20reference%20bodies.pdf) · [LaTeX 源稿](Loritz-A.tex) | 数学证明，以及论文各步骤与 Lean 声明的对照。 |
+| [研究笔记（中文原文）](docs/AF_取等条件研究笔记.md) | 2026 年 11 月 26 日版，记录已知取等分类、候选证明、定量估计与 Lean 形式化的进展。 |
 | [Lean 工程目录](AFLean/) · [全部证明模块](AFLean/AFEquality/) | 192 个原始 `.lean` 文件随仓库展开，可直接在 GitHub 打开。 |
 | [主定理源码](AFLean/AFEquality/AllFiniteAreas.lean#L83) · [论文命题检查](AFLean/checks/ManuscriptTarget.lean) | 从主定理、所有测试体版本和指定比例推论开始阅读。 |
 | [原始 Lean 压缩包](AF_Lean_Verification.zip) | 保留的原始 ZIP，可整包下载。 |
 | [如何运行 Lean](docs/lean-run.md) · [逐文件定理索引](docs/lean-files.md) | 安装、构建和验证步骤，以及每个 Lean 文件的作用与声明链接。 |
+
+### 研究笔记阅读指引
+
+想了解问题背景，可先读第 1–5 节的已知分类与具体算例。想追踪论文的证明路线，可读第 38–46 节的固定单纯形、逐步替换和面数无关的误差估计。第 47–49 节记录以五项经典几何事实为输入的归约。第 56–58 节记录混合面积公式的构造、任意维闭合主声明、指定比例推论和零混合体积反例。
+
+笔记保留了早期路线的假设和待证步骤。引用主要结论时，可对照论文定理 1.1、推论 6.1 及仓库的验证记录。原始 Markdown 保留随稿公式和章节编号。[下载原始笔记](https://raw.githubusercontent.com/Li-FengChen/alexandrov-fenchel-equality/main/docs/AF_%E5%8F%96%E7%AD%89%E6%9D%A1%E4%BB%B6%E7%A0%94%E7%A9%B6%E7%AC%94%E8%AE%B0.md) · [Lean 核验记录](AFLean/verification.txt)
 
 ## 主要结果
 
